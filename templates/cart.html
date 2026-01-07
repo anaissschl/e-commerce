@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block title %}Annazone - Panier{% endblock %}
+
+{% block main %}
+  <section>
+    <h2>Votre panier</h2>
+
+    {% if items %}
+      <ul>
+        {% for item in items %}
+          <li>
+            <article>
+              <strong>{{ item.product.name }}</strong><br>
+              Prix unitaire : {{ "%.2f"|format(item.product.price) }} €<br>
+              Total ligne : {{ "%.2f"|format(item.line_total) }} €
+
+              <form method="post" action="{{ url_for('update_cart', product_id=item.product.id) }}">
+                <p>
+                  <button type="submit" name="action" value="dec">-</button>
+                  <span> Quantité : {{ item.quantity }} </span>
+                  <button type="submit" name="action" value="inc">+</button>
+                </p>
+              </form>
+
+              <form method="post" action="{{ url_for('remove_from_cart', product_id=item.product.id) }}">
+                <p>
+                  <button type="submit">Retirer du panier</button>
+                </p>
+              </form>
+            </article>
+          </li>
+        {% endfor %}
+      </ul>
+
+      <section>
+        <p><strong>Total :</strong> {{ "%.2f"|format(total) }} DA</p>
+        <form method="post" action="{{ url_for('checkout') }}">
+          <p>
+            <button type="submit">Passer la commande</button>
+          </p>
+        </form>
+      </section>
+    {% else %}
+      <p>Votre panier est vide.</p>
+    {% endif %}
+  </section>
+{% endblock %}

@@ -1,0 +1,419 @@
+/* --------- Reset simple --------- */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: #f5f5f7;
+  color: #222;
+  line-height: 1.5;
+  min-height: 100vh;
+}
+
+/* --------- Layout global --------- */
+header,
+footer {
+  background: #111827;
+  color: #f9fafb;
+}
+
+/* Par défaut (mobile) : tout en colonne */
+body {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Desktop : header en haut, main + aside côte à côte, footer en bas */
+@media (min-width: 960px) {
+  body {
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 1fr);
+    grid-template-rows: auto 1fr auto;
+    grid-template-areas:
+      "header header"
+      "main aside"
+      "footer footer";
+  }
+
+  header {
+    grid-area: header;
+  }
+
+  main {
+    grid-area: main;
+  }
+
+  aside {
+    grid-area: aside;
+  }
+
+  footer {
+    grid-area: footer;
+  }
+}
+
+/* --------- Header & nav --------- */
+header {
+  padding: 1rem 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+header h1 {
+  font-size: 1.5rem;
+  letter-spacing: 0.1em;
+}
+
+header nav ul {
+  list-style: none;
+  display: flex;
+  gap: 1rem;
+}
+
+header nav a {
+  color: #e5e7eb;
+  text-decoration: none;
+  font-size: 0.95rem;
+  padding: 0.4rem 0.8rem;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+
+header nav a:hover {
+  background: #f9fafb;
+  color: #111827;
+  border-color: #e5e7eb;
+}
+
+/* --------- Main & sections --------- */
+main {
+  padding: 1.5rem 1rem 1.5rem;
+}
+
+/* Bloc principal : plus large (panier, commandes, about, contact...) */
+main > section {
+  max-width: 1000px;
+  margin: 0 auto 1.5rem;
+  background: #ffffff;
+  border-radius: 1rem;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+  padding: 1.5rem;
+}
+
+main section h2 {
+  font-size: 1.4rem;
+  margin-bottom: 1rem;
+}
+
+/* --------- Aside (uniquement sur home) --------- */
+aside {
+  margin: 1.5rem 1rem 1.5rem; /* même marge top que main -> aligné avec Most sold items */
+  background: #ffffff;
+  padding: 1rem;
+  border-radius: 0.75rem;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+  align-self: flex-start;
+  max-width: 260px; /* court, grandit avec les catégories */
+}
+
+aside h2 {
+  margin-bottom: 0.5rem;
+  font-size: 1.1rem;
+}
+
+aside ul {
+  list-style: none;
+}
+
+aside li + li {
+  margin-top: 0.25rem;
+}
+
+aside p {
+  padding: 0.2rem 0.4rem;
+  border-radius: 0.5rem;
+  background: #f3f4f6;
+}
+
+/* --------- Grille produits (3 par ligne) --------- */
+/* --------- Listes dans les sections --------- */
+/* Par défaut : en colonne (pour commandes, panier, etc.) */
+main section > ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;   /* ESPACEEEEEEEEEEEE pour chaque commande / item */
+}
+
+/* Uniquement les listes qui contiennent des produits (avec image) -> grille 3 colonnes */
+main section > ul:has(img) {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+/* Responsive : 2 puis 1 produit par ligne pour les listes avec images */
+@media (max-width: 900px) {
+  main section > ul:has(img) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  main section > ul:has(img) {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Carte générique des <li> */
+main section > ul li {
+  background: #ffffff;
+  border-radius: 0.75rem;
+  padding: 1rem;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+/* Produits (home) */
+main section > ul li img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 0.5rem;
+}
+
+main section > ul li strong {
+  font-size: 1rem;
+}
+
+main section > ul li span {
+  font-size: 0.85rem;
+  color: #6b7280;
+}
+
+/* --------- Cart plus spacé --------- */
+/* li contenant directement un article = panier */
+main section > ul li > article {
+  background: #f9fafb;
+  border-radius: 0.75rem;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+/* --------- Orders plus espacées --------- */
+/* li contenant un section = bloc commande */
+main section > ul li > section {
+  background: #f9fafb;
+  border-radius: 0.75rem;
+  padding: 1rem;
+  display: block;
+}
+
+main section > ul li > section h3 {
+  margin-bottom: 0.4rem;
+}
+
+main section > ul li > section > p {
+  font-size: 0.9rem;
+  color: #4b5563;
+}
+
+/* liste d’articles dans une commande */
+main section > ul li > section ul {
+  list-style: none;
+  margin-top: 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+/* articles à l’intérieur des commandes */
+main section > ul li > section ul li article {
+  background: #ffffff;
+  border-radius: 0.6rem;
+  padding: 0.6rem 0.75rem;
+  font-size: 0.9rem;
+}
+
+/* --------- Boutons --------- */
+button {
+  cursor: pointer;
+  padding: 0.4rem 0.9rem;
+  border-radius: 999px;
+  border: none;
+  background: #111827;
+  color: #f9fafb;
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: background 0.2s, transform 0.1s, box-shadow 0.1s;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+}
+
+button:hover {
+  background: #1f2937;
+  transform: translateY(-1px);
+}
+
+button:active {
+  transform: translateY(0);
+  box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+}
+
+/* petits boutons +/- dans le panier */
+form button[name="action"] {
+  padding: 0.25rem 0.6rem;
+  font-size: 0.85rem;
+}
+
+/* --------- Formulaires auth AU MILIEU --------- */
+/* main devient un conteneur flex uniquement sur les pages avec .auth-card */
+main:has(.auth-card) {
+  display: flex;
+  justify-content: center;
+  align-items: center; /* centre verticalement */
+  min-height: calc(100vh - 180px); /* laisse la place au header + footer */
+  padding: 2rem 1rem;
+}
+
+/* carte de login / register plus large */
+.auth-card {
+  max-width: 600px;
+  width: 100%;
+  background: #ffffff;
+  border-radius: 1rem;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+  padding: 2rem;
+}
+
+.auth-card h2 {
+  text-align: center;
+  margin-bottom: 1rem;
+}
+
+form p {
+  margin-bottom: 0.9rem;
+}
+
+label {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: #374151;
+}
+
+input[type="text"],
+input[type="password"],
+input[type="email"],
+input[type="date"] {
+  width: 100%;
+  margin-top: 0.25rem;
+  padding: 0.6rem 0.7rem;
+  border-radius: 0.5rem;
+  border: 1px solid #d1d5db;
+  font-size: 0.95rem;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+input:focus {
+  outline: none;
+  border-color: #111827;
+  box-shadow: 0 0 0 2px rgba(17,24,39,0.15);
+}
+
+.form-actions {
+  text-align: center;
+  margin-top: 0.7rem;
+}
+
+/* --------- Footer --------- */
+footer {
+  margin-top: 2rem;
+  padding: 1rem 0.5rem 1.5rem;
+  text-align: center;
+}
+
+.footer-nav {
+  list-style: none;
+  display: flex;
+  justify-content: center;
+  gap: 1.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.footer-nav a {
+  color: #e5e7eb;
+  text-decoration: none;
+  font-size: 0.9rem;
+}
+
+.footer-nav a:hover {
+  text-decoration: underline;
+}
+
+footer p {
+  font-size: 0.8rem;
+  color: #9ca3af;
+}
+
+/* --------- Notifications (flash) --------- */
+.flash-container {
+  position: fixed;
+  top: 1rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 999;
+}
+
+.flash-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.flash {
+  min-width: 260px;
+  max-width: 400px;
+  padding: 0.7rem 1rem;
+  border-radius: 999px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 0.9rem;
+  background: #f3f4f6;
+  color: #111827;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+}
+
+/* couleurs selon la catégorie */
+.flash-success {
+  background: #ecfdf3;
+  color: #166534;
+  border: 1px solid #bbf7d0;
+}
+
+.flash-error {
+  background: #fef2f2;
+  color: #991b1b;
+  border: 1px solid #fecaca;
+}
+
+.flash-info {
+  background: #eff6ff;
+  color: #1d4ed8;
+  border: 1px solid #bfdbfe;
+}
+
+.flash-warning {
+  background: #fffbeb;
+  color: #92400e;
+  border: 1px solid #fcd34d;
+}

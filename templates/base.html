@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>{% block title %}Annazone{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<header>
+  <h1>ANNAZONE</h1>
+  <nav>
+    <ul>
+      <li><a href="{{ url_for('cart') }}">Panier</a></li>
+
+      {% if user %}
+        <li><a href="{{ url_for('list_orders') }}">Mes commandes</a></li>
+        <li><a href="{{ url_for('logout') }}">Logout</a></li>
+      {% else %}
+        <li><a href="{{ url_for('login') }}">Login</a></li>
+        <li><a href="{{ url_for('register') }}">Register</a></li>
+      {% endif %}
+    </ul>
+  </nav>
+</header>
+
+<main>
+
+  {% block main %}{% endblock %}
+</main>
+
+{# Aside uniquement sur la home #}
+{% if request.endpoint == 'home' %}
+  <aside>
+    {% block aside %}{% endblock %}
+  </aside>
+{% endif %}
+
+<footer>
+  <nav>
+    <ul class="footer-nav">
+      <li><a href="{{ url_for('home') }}">Home</a></li>
+      <li><a href="{{ url_for('about') }}">About</a></li>
+      <li><a href="{{ url_for('contact') }}">Contact</a></li>
+    </ul>
+  </nav>
+  <p>copyright 2025 E-commerce App. All rights reserved.</p>
+</footer>
+
+{# Notifications centrées #}
+{% with messages = get_flashed_messages(with_categories=True) %}
+  {% if messages %}
+    <section class="flash-container" aria-live="polite" aria-atomic="true">
+      <ul class="flash-list">
+        {% for category, message in messages %}
+          <li class="flash flash-{{ category }}">
+            <span>{{ message }}</span>
+          </li>
+        {% endfor %}
+      </ul>
+    </section>
+  {% endif %}
+{% endwith %}
+
+</body>
+</html>

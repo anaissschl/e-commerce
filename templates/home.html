@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block title %}Annazone - Home{% endblock %}
+
+{% block main %}
+  <section>
+    <h2>Most sold items</h2>
+    <ul>
+      {% for product in products %}
+        <li>
+          <img
+            src="{{ url_for('static', filename='images/' + product.image) }}"
+            alt="{{ product.name }}"
+            loading="lazy"
+          >
+          <strong>{{ product.name }}</strong><br>
+          {{ "%.2f" | format(product.price) }} DA
+          <span>Category: {{ product.category.name }}</span>
+
+          <form action="{{ url_for('add_to_cart', product_id=product.id) }}" method="post">
+            <p>
+              <button type="submit">Ajouter au panier</button>
+            </p>
+          </form>
+        </li>
+      {% endfor %}
+    </ul>
+  </section>
+{% endblock %}
+
+{% block aside %}
+  <h2>Catégories</h2>
+  <ul>
+    {% for category in categories %}
+      <li><p>{{ category.name|capitalize }}</p></li>
+    {% endfor %}
+  </ul>
+{% endblock %}
